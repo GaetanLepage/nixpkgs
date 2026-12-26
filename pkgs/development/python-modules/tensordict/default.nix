@@ -15,7 +15,6 @@
   # dependencies
   cloudpickle,
   numpy,
-  pyvers,
   torch,
 
   # tests
@@ -25,14 +24,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "tensordict";
-  version = "0.15.7";
+  version = "0.17.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pytorch";
     repo = "tensordict";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-btMoRcELxGwLCpYn1VFlSx1mitvQxUiOf5YFqlfsoyo=";
+    hash = "sha256-4OFPdxiFhmissu3pk/HjfJ9DQO618i3+P+0FYH3OKtg=";
   };
 
   build-system = [
@@ -49,7 +48,6 @@ buildPythonPackage (finalAttrs: {
   dependencies = [
     cloudpickle
     numpy
-    pyvers
     torch
   ];
 
@@ -79,9 +77,6 @@ buildPythonPackage (finalAttrs: {
 
     # hangs forever on some CPUs
     "test_map_iter_interrupt_early"
-
-    # AssertionError: assert 'a string!' == 'a metadata!'
-    "test_save_load_memmap"
   ]
   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
     # RuntimeError: Failed to initialize cpuinfo!
